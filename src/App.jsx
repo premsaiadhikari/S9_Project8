@@ -1,17 +1,22 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom"
-import Master from "./components/Master"
-import Temperature from "./components/Temperature"
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Weather from "./components/Weather";
+import Population from "./components/Population";
+import Water from "./components/Water";
+import Recipe from "./components/Recipe";
+import Navbar from "./components/Navbar";
 
 function App() {
   return (
-    <>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Master />} />
-          <Route path="/temperature" element={<Temperature />} />         
-        </Routes>
-      </BrowserRouter>
-    </>
-  )
+    <Router>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Weather />} />
+        <Route path="/population" element={<Population />} />
+        <Route path="/water" element={<Water />} />
+        <Route path="/recipe" element={<Recipe />} />
+      </Routes>
+    </Router>
+  );
 }
-export default App
+
+export default App;
